@@ -1,0 +1,79 @@
+[build-system]
+requires = [
+    "scikit-build-core>=0.10",
+    "nanobind>=2.1",
+    "jaxlib>=0.4.31",   # header-only build dep; provides xla/ffi/api/*.h
+]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "superkernels"
+version = "0.0.1"
+description = "High-performance CUDA kernels with PyTorch and JAX bindings"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Shashank S" },
+]
+keywords = ["cuda", "gpu", "kernels", "pytorch", "jax", "hpc"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: C++",
+    "Topic :: Scientific/Engineering",
+    "Environment :: GPU :: NVIDIA CUDA",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.4"]
+jax = ["jax[cuda12]>=0.4.31"]
+test = [
+    "pytest>=8.0",
+    "pytest-xdist>=3.5",
+    "hypothesis>=6.100",
+]
+bench = [
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+]
+dev = [
+    "superkernels[torch,jax,test,bench]",
+    "pre-commit>=3.7",
+    "ruff>=0.5",
+]
+
+[project.urls]
+Homepage = "https://shashank879.github.io"
+Repository = "https://github.com/shashank879/SuperKernels"
+
+[tool.scikit-build]
+minimum-version = "0.10"
+cmake.version = ">=3.26"
+cmake.build-type = "Release"
+wheel.packages = ["superkernels"]
+build-dir = "build/{wheel_tag}"
+
+[tool.scikit-build.cmake.define]
+CMAKE_CUDA_ARCHITECTURES = "86"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+markers = [
+    "gpu: tests that require a CUDA device",
+]
