@@ -1,10 +1,11 @@
 set(SUPERKERNELS_SOURCES
     bindings/module.cpp
     gemm/gemm.cu
+    gemm/gemm_bindings.cpp
 )
 
 if(SUPERKERNELS_BUILD_JAX_FFI)
-    list(APPEND SUPERKERNELS_SOURCES bindings/jax_ffi.cu)
+    list(APPEND SUPERKERNELS_SOURCES gemm/gemm_jax_ffi.cu)
 endif()
 
 nanobind_add_module(
