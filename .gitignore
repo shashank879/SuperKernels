@@ -1,0 +1,40 @@
+# Build artifacts
+build/
+dist/
+wheelhouse/
+*.egg-info/
+_skbuild/
+.eggs/
+build.log
+
+# Compiled extensions
+*.so
+*.pyd
+*.dylib
+*.o
+*.obj
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv
+
+# IDE
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+
+# Profiling outputs
+*.ncu-rep
+*.nsys-rep
+*.qdrep
+*.sqlite
